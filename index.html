@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2">
+<title>관찰일지</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>관찰일지</h1>
+    <p id="status" class="status"></p>
+  </div>
+  <button id="openSettings" class="icon-btn" aria-label="설정">⚙</button>
+</header>
+
+<main>
+  <!-- 기록 -->
+  <section id="view-write" class="view active">
+    <form id="entryForm" autocomplete="off">
+      <div class="edit-banner" id="editBanner" hidden>기록 수정 중</div>
+
+      <label class="field-label" for="occurredAt">일어난 시각</label>
+      <div class="time-row">
+        <input type="datetime-local" id="occurredAt">
+        <button type="button" id="timeNow" class="text-btn">지금</button>
+      </div>
+
+      <label class="field-label memo-label" for="memo">사실만 기록</label>
+      <textarea id="memo" rows="5" placeholder="무엇을 보고, 듣고, 했나요?"></textarea>
+
+      <div class="field-label">감정 <span class="optional">(선택)</span></div>
+      <div id="emotionChips" class="chips"></div>
+      <div class="add-emotion">
+        <input type="text" id="newEmotion" placeholder="직접 입력" maxlength="20">
+        <button type="button" id="addEmotion" class="text-btn">추가</button>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="saveBtn" class="primary">기록</button>
+        <button type="button" id="cancelEdit" class="secondary" hidden>취소</button>
+        <button type="button" id="deleteEntry" class="danger" hidden>삭제</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 타임라인 -->
+  <section id="view-timeline" class="view">
+    <div id="timelineList"></div>
+  </section>
+
+  <!-- 모아보기 -->
+  <section id="view-collect" class="view">
+    <div id="collectWords" class="collect-words"></div>
+    <div id="collectResult" hidden>
+      <button type="button" id="collectBack" class="text-btn">← 감정 목록</button>
+      <h2 id="collectTitle" class="sub-title"></h2>
+      <div id="collectList"></div>
+    </div>
+  </section>
+
+  <!-- 검색 -->
+  <section id="view-search" class="view">
+    <input type="search" id="searchInput" placeholder="메모나 감정 단어로 찾기">
+    <p id="searchCount" class="hint"></p>
+    <div id="searchList"></div>
+  </section>
+
+  <!-- 설정 -->
+  <section id="view-settings" class="view">
+    <button type="button" id="closeSettings" class="text-btn">← 돌아가기</button>
+    <h2 class="sub-title">감정 단어</h2>
+    <p class="hint">버튼으로 보일 단어입니다. 지워도 이미 적은 기록은 그대로 남습니다.</p>
+    <div id="settingsWords" class="chips"></div>
+
+    <h2 class="sub-title">백업</h2>
+    <p class="hint" id="storageInfo"></p>
+    <div class="settings-actions">
+      <button type="button" id="exportJson" class="secondary">백업 파일 내보내기 (JSON)</button>
+      <button type="button" id="exportCsv" class="secondary">표로 내보내기 (CSV)</button>
+      <label class="secondary file-btn">백업에서 복원
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </label>
+    </div>
+    <p class="hint">구글 드라이브 자동 백업은 다음 단계에서 붙입니다. 그 전까지는 가끔 직접 내보내 두세요.</p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-view="write" class="active">기록</button>
+  <button data-view="timeline">타임라인</button>
+  <button data-view="collect">모아보기</button>
+  <button data-view="search">검색</button>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
